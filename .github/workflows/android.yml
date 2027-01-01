@@ -27,5 +27,5 @@ jobs:
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
-    - name: Build Dev Application
-      run: ./gradlew buildDevDebug
+    - name: Build Application
+      run: ./gradlew build
