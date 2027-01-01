@@ -1,0 +1,23 @@
+name: Release APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+      keystore_password: android
+      keystore_alias: tmp
+      keystore_alias_password: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+      - name: Create temporary key
+        run: keytool -genkeypair -keystore android_keystore.jks -storepass android -keypass android -alias tmp -keyalg RSA -keysize 2048 -validity 365 -dname CN=test
+      - run: bash ./gradlew :zero:assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: zero/build/outputs/apk/release/*.apk
